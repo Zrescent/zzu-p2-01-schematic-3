@@ -1,0 +1,7 @@
+# Runtime dependency; no third-party source is vendored in this Skill.
+# CairoSVG 2.9.1: https://github.com/Kozea/CairoSVG
+# License: LGPL-3.0; license text: https://github.com/Kozea/CairoSVG/blob/main/LICENSE
+# Python >=3.10 and a working Cairo dynamic library are required.
+# Chinese output also requires an installed CJK font. Set SCHEMATIC_FONT_FAMILY
+# when neither Microsoft YaHei (Windows) nor Noto Sans CJK SC (other OS) applies.
+CairoSVG==2.9.1

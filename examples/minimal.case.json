@@ -1,0 +1,50 @@
+{
+  "case_id": "synthetic-nested-branch-v1",
+  "output_contract": {
+    "deliverables": ["svg", "png", "pdf"],
+    "required_fields": ["case_id", "sources", "status", "limitations", "changes"],
+    "custom_sentinel": "preserve-this-contract-value"
+  },
+  "schematic": {
+    "schema_version": 1,
+    "title": "合成嵌套分支关系图（仅自测）",
+    "orientation": "LR",
+    "sources": [
+      {"id": "src_notes", "type": "text", "path": "materials/synthetic-notes.txt", "description": "合成文字材料"},
+      {"id": "src_table", "type": "table", "path": "materials/synthetic-table.csv", "description": "合成相对量表"},
+      {"id": "src_sketch", "type": "sketch", "path": "materials/synthetic-sketch-description.txt", "description": "合成草图的文字化区域记录"}
+    ],
+    "entities": [
+      {"id": "p_main", "kind": "panel", "panel_label": "a", "label": "合成信号传递", "source_refs": ["src_sketch#outer-frame"]},
+      {"id": "g_perturb", "kind": "group", "label": "扰动模块", "source_refs": ["src_sketch#left-group"]},
+      {"id": "g_readout", "kind": "group", "label": "读出模块", "source_refs": ["src_sketch#right-group"]},
+      {"id": "n_input", "label": "刺激", "relative_ratio": 1, "unit": "a.u.", "source_refs": ["src_notes#sentence-1", "src_table#row-2"]},
+      {"id": "n_branch_a", "label": "分支 A", "relative_ratio": 2, "unit": "a.u.", "source_refs": ["src_notes#sentence-1", "src_table#row-3"]},
+      {"id": "n_branch_b", "label": "分支 B", "relative_ratio": 1, "unit": "a.u.", "source_refs": ["src_notes#sentence-1", "src_table#row-4"]},
+      {"id": "n_assay", "label": "初始测定", "relative_ratio": 1.5, "unit": "a.u.", "source_refs": ["src_notes#sentence-2", "src_table#row-5"]},
+      {"id": "n_output", "label": "响应", "relative_ratio": 3, "unit": "a.u.", "source_refs": ["src_notes#sentence-2", "src_table#row-6"]}
+    ],
+    "relationships": [
+      {"id": "c_panel_perturb", "type": "contains", "source": "p_main", "target": "g_perturb", "direction": "none", "source_refs": ["src_sketch#left-group"]},
+      {"id": "c_panel_readout", "type": "contains", "source": "p_main", "target": "g_readout", "direction": "none", "source_refs": ["src_sketch#right-group"]},
+      {"id": "c_perturb_input", "type": "contains", "source": "g_perturb", "target": "n_input", "direction": "none", "source_refs": ["src_sketch#left-group"]},
+      {"id": "c_perturb_a", "type": "contains", "source": "g_perturb", "target": "n_branch_a", "direction": "none", "source_refs": ["src_sketch#left-group"]},
+      {"id": "c_perturb_b", "type": "contains", "source": "g_perturb", "target": "n_branch_b", "direction": "none", "source_refs": ["src_sketch#left-group"]},
+      {"id": "c_readout_assay", "type": "contains", "source": "g_readout", "target": "n_assay", "direction": "none", "source_refs": ["src_sketch#right-group"]},
+      {"id": "c_readout_output", "type": "contains", "source": "g_readout", "target": "n_output", "direction": "none", "source_refs": ["src_sketch#right-group"]},
+      {"id": "r_input_a", "type": "sequence", "source": "n_input", "target": "n_branch_a", "direction": "forward", "label": "先序", "source_refs": ["src_notes#sentence-1", "src_sketch#upper-branch"]},
+      {"id": "r_input_b", "type": "sequence", "source": "n_input", "target": "n_branch_b", "direction": "forward", "label": "先序", "source_refs": ["src_notes#sentence-1", "src_sketch#lower-branch"]},
+      {"id": "r_parallel_ab", "type": "parallel", "source": "n_branch_a", "target": "n_branch_b", "direction": "none", "label": "并列", "source_refs": ["src_notes#sentence-3"]},
+      {"id": "r_a_assay", "type": "causal", "source": "n_branch_a", "target": "n_assay", "direction": "forward", "label": "促进", "source_refs": ["src_notes#sentence-2"]},
+      {"id": "r_b_assay", "type": "causal", "source": "n_branch_b", "target": "n_assay", "direction": "forward", "label": "促进", "source_refs": ["src_notes#sentence-2"]},
+      {"id": "r_assay_output", "type": "upstream_downstream", "source": "n_assay", "target": "n_output", "direction": "forward", "label": "下游", "source_refs": ["src_notes#sentence-2"]}
+    ],
+    "legend": [
+      {"id": "lg_sequence", "relation_type": "sequence", "label": "时序"},
+      {"id": "lg_upstream", "relation_type": "upstream_downstream", "label": "上下游"},
+      {"id": "lg_causal", "relation_type": "causal", "label": "因果"},
+      {"id": "lg_parallel", "relation_type": "parallel", "label": "并列"}
+    ]
+  },
+  "edits": []
+}
